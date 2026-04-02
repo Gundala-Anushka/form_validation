@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>form validation advance</title>
+        <style>
+            .error{
+                color:red
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Add an Employee</h1>
+        <form action="thanku.html" method="post" onsubmit="validate(event)">
+            Name<br>
+            <input type="text" name="name" id="name"><br>
+            <label id="name_error" class="error"></label><br>
+            Gender<br>
+            <input type="radio" name="gender" value="Male">Male
+            <input type="radio" name="gender" value="Female">Female<br>
+            <label id="gender_error" class="error"></label><br>
+            Date of Birth<br>
+            <input type="date" name="DOB" id="DOB"><br>
+            <label id="DOB_error" class="error"></label><br>
+            Address<br>
+            <textarea name="address" cols="30" rows="5" id="address"></textarea><br>
+            <label id="address_error" class="error"></label><br>
+            Mobile<br>
+            <input type="text" name="mobile" id="mobile"><br>
+            <label id="mobile_error" class="error"></label><br>
+            Email<br>
+            <input type="email" name="email" id="email"><br>
+            <label id="email_error" class="error"></label><br>
+            Department Name<br>
+            <select name="dept" id="dept">
+            <option value="">Select</option>
+            <option value="HR">HR</option>
+            <option value="R&D">R&D</option>
+            <option value="SDE">SDE</option></select><br>
+            <label id="dept_error" class="error"></label><br>
+            Password<br>
+            <input type="password" name="password" id="password"><br>
+            <label id="password_error" class="error"></label><br>
+            Confirm password<br>
+            <input type="password" name="cpassword" id="cpassword"><br>
+            <label id="cpassword_error" class="error"></label><br>
+            <input type="submit" name="add_emp" value="ADD">
+        </form>
+        <script>
+            function validate(e){
+                let name = document.getElementById("name").value;
+                let address = document.getElementById("address").value;
+                let dob = document.getElementById("DOB").value;   
+                let dept = document.getElementById("dept").value;
+                let mobile = document.getElementById("mobile").value;
+                let cpassword = document.getElementById("cpassword").value;
+                let email = document.getElementById("email").value;
+                let gender = document.getElementsByName("gender");
+                let password = document.getElementById("password").value;
+                let error = false;
+
+                let dobError = document.getElementById("DOB_error");
+                let nameError = document.getElementById("name_error");
+                let emailError = document.getElementById("email_error");
+                let genderError = document.getElementById("gender_error");
+                let deptError = document.getElementById("dept_error");
+                let mobileError = document.getElementById("mobile_error");
+                let cpasswordError = document.getElementById("cpassword_error");
+                let addressError = document.getElementById("address_error");
+                let passwordError = document.getElementById("password_error");
+
+                if(name == "" || name == null){
+                    name_error.innerHTML = "Name is Required";
+                    error = true;}
+                    else {
+                      name_error.innerHTML = "";}
+                  
+                if(gender[0].checked == false && gender[1].checked === false){
+                     gender_error.innerHTML = "Gender is Required";
+                     error = true;}
+                else {
+                        gender_error.innerHTML = "";}
+                let maxDate = new Date();
+                if(dob === "" || dob === null){
+                    DOB_error.innerHTML = "DoB is Required";
+                    error = true;}
+                else {
+                    dob = new Date(dob);
+                    if(dob >= maxDate){
+                        DOB_error.innerHTML = "Please enter a valid DOB";
+                        error = true;}
+                    else{
+                        DOB_error.innerHTML = "";}
+                    }
+
+                if(address === "" || address === null){
+                    address_error.innerHTML = "Address is Required";
+                    error = true;
+                } else {
+                    address_error.innerHTML = "";}
+
+                let mobPat = /^[6-9][0-9]{9}$/;
+                if(mobile === "" || mobile === null){
+                     mobile_error.innerHTML = "Mobile is Required";
+                     error = true;
+              } else if(!mobile.match(mobPat)){
+                    mobile_error.innerHTML = "Please enter a 10 digit valid mobile number";
+                    error = true;
+                } else {
+                    mobile_error.innerHTML = ""}
+
+                let emailPat = /^[\w\.]{4,}@[a-zA-Z\.]{5,}\.[a-zA-Z]{2,}/;
+                if(email === "" || email === null){
+                    email_error.innerHTML = "Email is Required";
+                    error = true;
+                } else if(!email.match(emailPat)){
+                     email_error.innerHTML = "Please enter a valid email id";
+                    error = true;
+                } else {
+                    email_error.innerHTML = "";}
+
+                if(dept === "" || dept === null){
+                    dept_error.innerHTML = "Dept is Required";
+                    error = true;
+                } else {
+                    dept_error.innerHTML = "";
+                }
+
+                let passPat = /(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,16}$/;
+                if(password === "" || password === null){
+                    password_error.innerHTML = "Password is Required";
+                    error = true;
+                } else if(!password.match(passPat)){
+                    password_error.innerHTML = "Please enter a strong password(8-16) with uppercase lowercase numbers and special chars.";
+                    error = true;
+                } else {
+                    password_error.innerHTML = "";
+                }
+
+                if(cpassword === "" || cpassword === null){
+                    cpassword_error.innerHTML = "Confirm password is Required";
+                    error = true;
+                } else if(cpassword !== password){
+                    cpassword_error.innerHTML = "Confirm password must be same as password";
+                    error = true;
+                } else {
+                    cpassword_error.innerHTML = "";
+                }
+
+                if(error)
+                    e.preventDefault();
+             } catch(error){
+                console.log(error);
+                e.preventDefault();
+                }
+            }
+            
+        </script>
+    </body>
+</html>
